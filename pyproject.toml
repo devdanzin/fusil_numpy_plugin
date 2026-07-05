@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fusil-numpy-plugin"
+version = "0.1.0"
+description = "Fusil plugin: inject tricky numpy arrays as fuzzing arguments"
+readme = "README.md"
+requires-python = ">=3.13"
+authors = [
+    {name = "Fusil Developers"}
+]
+dependencies = [
+    "fusil",
+    "numpy",
+]
+
+[project.entry-points."fusil.plugins"]
+numpy = "fusil_numpy_plugin:register"
+
+[tool.setuptools]
+packages = ["fusil_numpy_plugin"]
+
+# Mirror fusil's ruff config.
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+# tricky_numpy.py is an embedded fuzzing *payload* (its source is spliced into generated
+# scripts); it deliberately contains odd/unused constructs, so it's not linted.
+extend-exclude = ["fusil_numpy_plugin/tricky_numpy.py"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+ignore = ["E402"]
